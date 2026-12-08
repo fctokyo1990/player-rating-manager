@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -23,7 +24,18 @@
   <h2>試合登録</h2>
   <div class="grid">
     <label>シーズン<select id="season"></select></label>
-    <label>節<select id="round"></select></label>
+    <label>大会
+      <select id="competition">
+        <option value="N1リーグ">N1リーグ</option>
+        <option value="N2リーグ">N2リーグ</option>
+        <option value="Sリーグ">Sリーグ</option>
+        <option value="Fリーグ">Fリーグ</option>
+        <option value="ジャパン杯">ジャパン杯</option>
+        <option value="アジアCT">アジアCT</option>
+        <option value="ワールドCC">ワールドCC</option>
+      </select>
+    </label>
+    <label>節・ラウンド<select id="stage"></select></label>
     <label>対戦相手<input id="opponent" maxlength="60" placeholder="対戦相手"></label>
     <label>自チーム得点<input id="ourScore" type="number" min="0" max="99" value="0"></label>
     <label>相手チーム得点<input id="theirScore" type="number" min="0" max="99" value="0"></label>
@@ -47,7 +59,6 @@
   <button id="saveMatch" class="primary">試合を登録</button>
   <p class="hint">※未出場は評価対象外です。途中出場は出場と同じ扱いで計算します。</p>
 </section>
-
 <section id="players" class="panel">
   <h2>選手管理</h2>
   <div class="grid">
@@ -57,17 +68,14 @@
   <button id="addPlayer" class="primary">選手を登録</button>
   <div id="playersList" class="listbox"></div>
 </section>
-
 <section id="ranking" class="panel">
   <h2>選手ランキング</h2>
   <div id="rankingList" class="listbox"></div>
 </section>
-
 <section id="history" class="panel">
   <h2>試合履歴</h2>
   <div id="historyList" class="listbox"></div>
 </section>
-
 <section id="backup" class="panel">
   <h2>バックアップ・復元</h2>
   <p>バックアップはJSONファイルとしてiPhoneに保存します。ファイルには選手名・試合記録が含まれます。</p>
