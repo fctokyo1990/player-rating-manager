@@ -11,19 +11,29 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header><h1>選手評価管理</h1><p>カルチョビットA・個人成績記録</p></header>
+<header>
+  <h1>選手評価管理</h1>
+  <p>カルチョビットA・個人成績記録</p>
+</header>
+
 <nav aria-label="メインメニュー">
   <button class="tab active" data-tab="match">試合登録</button>
   <button class="tab" data-tab="players">選手管理</button>
+  <button class="tab" data-tab="formations">フォーメーション</button>
   <button class="tab" data-tab="ranking">ランキング</button>
   <button class="tab" data-tab="history">試合履歴</button>
   <button class="tab" data-tab="backup">バックアップ</button>
 </nav>
+
 <main>
 <section id="match" class="panel active">
   <h2>試合登録</h2>
+
   <div class="grid">
-    <label>シーズン<select id="season"></select></label>
+    <label>シーズン
+      <select id="season"></select>
+    </label>
+
     <label>大会
       <select id="competition">
         <option value="N1リーグ">N1リーグ</option>
@@ -35,58 +45,186 @@
         <option value="ワールドCC">ワールドCC</option>
       </select>
     </label>
-    <label>節・ラウンド<select id="stage"></select></label>
-    <label>対戦相手<input id="opponent" maxlength="60" placeholder="対戦相手"></label>
-    <label>自チーム得点<input id="ourScore" type="number" min="0" max="99" value="0"></label>
-    <label>相手チーム得点<input id="theirScore" type="number" min="0" max="99" value="0"></label>
+
+    <label>節・ラウンド
+      <select id="stage"></select>
+    </label>
+
+    <label>対戦相手
+      <input id="opponent" maxlength="60" placeholder="対戦相手">
+    </label>
+
+    <label>自チーム得点
+      <input id="ourScore" type="number" min="0" max="99" value="0">
+    </label>
+
+    <label>相手チーム得点
+      <input id="theirScore" type="number" min="0" max="99" value="0">
+    </label>
   </div>
+
   <hr>
+
+  <h3>フォーメーション</h3>
+  <label>使用フォーメーション
+    <select id="formationSelect">
+      <option value="">選択しない</option>
+    </select>
+  </label>
+
+  <div id="formationSlots" class="formation-slots">
+    <p class="hint">フォーメーションを選択すると選手の配置欄が表示されます。</p>
+  </div>
+
+  <hr>
+
   <h3>個人成績</h3>
   <div class="grid">
-    <label>選手<select id="playerSelect"></select></label>
-    <label>出場状況<select id="status"><option value="出場">出場</option><option value="途中出場">途中出場</option><option value="未出場">未出場</option></select></label>
-    <label>得点<input id="goals" type="number" min="0" max="99" value="0"></label>
-    <label>アシスト<input id="assists" type="number" min="0" max="99" value="0"></label>
-    <label>守備貢献<input id="defense" type="number" min="0" max="99" value="0"></label>
-    <label>ミス<input id="mistakes" type="number" min="0" max="99" value="0"></label>
-    <label>主観評価<select id="subjective"><option value="5">5：非常に良かった</option><option value="4">4：良かった</option><option value="3" selected>3：普通</option><option value="2">2：あまり良くなかった</option><option value="1">1：悪かった</option></select></label>
+    <label>選手
+      <select id="playerSelect"></select>
+    </label>
+
+    <label>出場状況
+      <select id="status">
+        <option value="出場">出場</option>
+        <option value="途中出場">途中出場</option>
+        <option value="未出場">未出場</option>
+      </select>
+    </label>
+
+    <label>得点
+      <input id="goals" type="number" min="0" max="99" value="0">
+    </label>
+
+    <label>アシスト
+      <input id="assists" type="number" min="0" max="99" value="0">
+    </label>
+
+    <label>守備貢献
+      <input id="defense" type="number" min="0" max="99" value="0">
+    </label>
+
+    <label>ミス
+      <input id="mistakes" type="number" min="0" max="99" value="0">
+    </label>
+
+    <label>主観評価
+      <select id="subjective">
+        <option value="5">5：非常に良かった</option>
+        <option value="4">4：良かった</option>
+        <option value="3" selected>3：普通</option>
+        <option value="2">2：あまり良くなかった</option>
+        <option value="1">1：悪かった</option>
+      </select>
+    </label>
   </div>
+
   <div class="actions">
     <button id="addRecord">選手を追加</button>
     <button id="addAllUnused" class="secondary">未出場の選手を一括追加</button>
   </div>
-  <div id="pendingList" class="listbox">まだ選手が追加されていません。</div>
+
+  <div id="pendingList" class="listbox">
+    まだ選手が追加されていません。
+  </div>
+
   <button id="saveMatch" class="primary">試合を登録</button>
-  <p class="hint">※未出場は評価対象外です。途中出場は出場と同じ扱いで計算します。</p>
+
+  <p class="hint">
+    ※未出場は評価対象外です。途中出場は出場と同じ扱いで計算します。
+  </p>
 </section>
+
 <section id="players" class="panel">
   <h2>選手管理</h2>
+
   <div class="grid">
-    <label>選手名<input id="newPlayerName" maxlength="40" placeholder="選手名"></label>
-    <label>ポジション<select id="newPlayerPos"><option>FW</option><option>MF</option><option>DF</option><option>GK</option></select></label>
+    <label>選手名
+      <input id="newPlayerName" maxlength="40" placeholder="選手名">
+    </label>
+
+    <label>ポジション
+      <select id="newPlayerPos">
+        <option>FW</option>
+        <option>MF</option>
+        <option>DF</option>
+        <option>GK</option>
+      </select>
+    </label>
   </div>
+
   <button id="addPlayer" class="primary">選手を登録</button>
   <div id="playersList" class="listbox"></div>
 </section>
+
+<section id="formations" class="panel">
+  <h2>フォーメーション管理</h2>
+
+  <p>
+    初期フォーメーションを利用できます。
+    新しいフォーメーションも追加できます。
+  </p>
+
+  <label>追加するフォーメーション
+    <input id="newFormationName" maxlength="20" placeholder="例：3-4-3">
+  </label>
+
+  <button id="addFormation" class="primary">
+    フォーメーションを追加
+  </button>
+
+  <p class="hint">
+    ※数字の合計が10になる形式で入力してください。
+    例：4-3-3、4-2-3-1
+  </p>
+
+  <h3>登録済みフォーメーション</h3>
+  <div id="formationsList" class="listbox"></div>
+</section>
+
 <section id="ranking" class="panel">
   <h2>選手ランキング</h2>
   <div id="rankingList" class="listbox"></div>
 </section>
+
 <section id="history" class="panel">
   <h2>試合履歴</h2>
+  <p class="hint">試合を押すと詳細を確認できます。</p>
   <div id="historyList" class="listbox"></div>
 </section>
+
 <section id="backup" class="panel">
   <h2>バックアップ・復元</h2>
-  <p>バックアップはJSONファイルとしてiPhoneに保存します。ファイルには選手名・試合記録が含まれます。</p>
-  <button id="exportData" class="primary">バックアップを書き出す</button>
-  <label class="file-label">バックアップを読み込む<input id="importFile" type="file" accept=".json,application/json"></label>
-  <p class="hint">読み込みは現在のデータを置き換えます。実行前に現在のデータもバックアップしてください。</p>
+
+  <p>
+    バックアップはJSONファイルとしてiPhoneに保存します。
+    ファイルには選手名・試合記録・フォーメーション情報が含まれます。
+  </p>
+
+  <button id="exportData" class="primary">
+    バックアップを書き出す
+  </button>
+
+  <label class="file-label">
+    バックアップを読み込む
+    <input id="importFile" type="file" accept=".json,application/json">
+  </label>
+
+  <p class="hint">
+    読み込みは現在のデータを置き換えます。
+    実行前に現在のデータもバックアップしてください。
+  </p>
+
   <div id="storageStatus" class="hint"></div>
 </section>
 </main>
-<footer>データはこのブラウザ内に保存されます。外部サーバーへの送信機能はありません。</footer>
+
+<footer>
+  データはこのブラウザ内に保存されます。外部サーバーへの送信機能はありません。
+</footer>
+
 <div id="notice" role="status" aria-live="polite"></div>
+
 <script src="./app.js" defer></script>
 </body>
 </html>
