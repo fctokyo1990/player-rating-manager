@@ -1,5 +1,6 @@
 
-const CACHE = 'player-rating-static-v1';
+const CACHE = 'player-rating-static-v2';
+
 const FILES = [
   './',
   './index.html',
